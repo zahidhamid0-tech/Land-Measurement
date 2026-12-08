@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d35"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>Zameen Measure</title></head><body>
+<header><div><b>Zameen Measure</b><small>Simple land measurement</small></div>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="ur">اردو</option><option value="ks">کٲشُر</option></select></header>
+<main><section class="intro"><h1 data-i18n="title">Measure a plot</h1><p data-i18n="intro">Enter corner coordinates, draw the boundary, or calculate from baseline offsets.</p>
+<div class="notice" data-i18n="notice">Approximate measurements only. Phone GPS and screen drawing are not legal boundary surveys.</div></section>
+<section class="panel"><h2 data-i18n="units">Units</h2><div class="grid2">
+<label>Length unit<select id="lengthUnit"><option value="ft">Feet (ft)</option><option value="m">Metres (m)</option><option value="yd">Yards (yd)</option><option value="in">Inches (in)</option></select></label>
+<label>Area unit<select id="areaUnit"><option value="kanal">Kanal</option><option value="marla">Marla</option><option value="sqft">Square feet</option><option value="sqm">Square metres</option><option value="acre">Acres</option><option value="hectare">Hectares</option></select></label></div></section>
+<section class="panel"><h2 data-i18n="plotInput">Plot input</h2><nav><button class="tab active" data-tab="coordinates">Corner coordinates</button><button class="tab" data-tab="rectangle">Rectangle</button><button class="tab" data-tab="offsets">Offsets</button></nav>
+<div id="coordinates" class="tabcontent"><p class="hint">Enter corners in boundary order. X and Y use the selected length unit.</p>
+<table><thead><tr><th>Point</th><th>X</th><th>Y</th><th></th></tr></thead><tbody id="pointsBody"></tbody></table>
+<div class="actions"><button id="calcPolygon">Calculate polygon area</button><button id="addPoint" class="secondary">Add corner</button><button id="useDrawing" class="secondary">Draw on plot</button><button id="getGps" class="secondary">Add GPS point</button></div>
+<label>Method<select id="polygonMethod"><option value="polygon">Irregular polygon (coordinates)</option><option value="triangulation">Triangulation (fan from first corner)</option></select></label></div>
+<div id="rectangle" class="tabcontent hidden"><div class="grid2"><label>Length<input id="rectLength" type="number" min="0" step="any"></label><label>Width<input id="rectWidth" type="number" min="0" step="any"></label></div><button id="makeRectangle">Calculate rectangle</button></div>
+<div id="offsets" class="tabcontent hidden"><p class="hint">Offsets must be perpendicular to a straight baseline and equally spaced.</p>
+<label>Spacing between offsets<input id="spacing" type="number" min="0" step="any"></label>
+<label>Offsets (comma separated)<input id="offsetValues" placeholder="0, 12, 15, 10, 0"></label>
+<label>Method<select id="offsetMethod"><option value="trapezoid">Trapezoidal rule</option><option value="simpson">Simpson's 1/3 rule</option></select></label><button id="calculateOffsets">Calculate area</button></div></section>
+<section class="panel"><div class="sectionhead"><h2>Plot preview</h2><button id="clearDrawing" class="textbutton">Clear</button></div><canvas id="plotCanvas" width="900" height="520"></canvas><p id="drawHint" class="hint">Select “Draw on plot”, then tap or click to add boundary corners.</p></section>
+<section class="panel result"><h2>Result</h2><div id="resultValue" class="big">—</div><p id="resultDetails" class="muted">Your calculated area will appear here.</p><div class="actions"><button id="saveProject">Save measurement</button><button id="printReport" class="secondary">Print / Save PDF</button></div><p id="accuracy" class="accuracy"></p></section>
+<section class="panel"><div class="sectionhead"><h2>Measurement history</h2><button id="clearHistory" class="textbutton">Clear history</button></div><div id="historyList"></div></section>
+<section class="panel"><h2>Cloud synchronisation (optional)</h2><label>API server URL<input id="apiUrl" value="http://127.0.0.1:8000"></label><button id="syncNow" class="secondary">Sync saved projects</button><p id="syncStatus" class="muted"></p></section>
+</main><footer>Prototype · Not for legal demarcation</footer><script src="app.js"></script></body></html>
